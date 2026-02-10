@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Color Palette Picker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .palette {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .color-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .color-box span {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.8);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .pickers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        input[type="color"] {
+            width: 60px;
+            height: 60px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎨 Color Palette Picker</h1>
+
+<div class="palette">
+    <div class="color-box" id="box1"><span>#ff0000</span></div>
+    <div class="color-box" id="box2"><span>#00ff00</span></div>
+    <div class="color-box" id="box3"><span>#0000ff</span></div>
+</div>
+
+<div class="pickers">
+    <input type="color" value="#ff0000" onchange="updateColor(1, this.value)">
+    <input type="color" value="#00ff00" onchange="updateColor(2, this.value)">
+    <input type="color" value="#0000ff" onchange="updateColor(3, this.value)">
+</div>
+
+<div class="note">Click a color box to copy its hex code</div>
+
+<script>
+    function updateColor(index, color) {
+        const box = document.getElementById(`box${index}`);
+        box.style.backgroundColor = color;
+        box.querySelector("span").textContent = color;
+    }
+
+    document.querySelectorAll(".color-box").forEach(box => {
+        box.addEventListener("click", () => {
+            const hex = box.querySelector("span").textContent;
+            navigator.clipboard.writeText(hex);
+            alert(`Copied ${hex}`);
+        });
+    });
+
+    // Set initial colors
+    updateColor(1, "#ff0000");
+    updateColor(2, "#00ff00");
+    updateColor(3, "#0000ff");
+</script>
+
+</body>
+</html>
